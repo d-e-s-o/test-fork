@@ -1,3 +1,7 @@
+Unreleased
+----------
+- Fixed dropping of arguments after `--no-capture` and others
+
 0.1.7
 -----
 - Added support for `--no-capture` test argument
