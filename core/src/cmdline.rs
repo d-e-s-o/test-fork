@@ -64,10 +64,10 @@ static KNOWN_FLAGS: &[(&str, FlagType)] = &[
         FlagType::Error("Tests run but --list passed to process?"),
     ),
     ("--logfile", FlagType::Drop(true)),
-    (NO_CAPTURE, FlagType::Drop(true)),
-    (NOCAPTURE, FlagType::Drop(true)),
+    (NO_CAPTURE, FlagType::Drop(false)),
+    (NOCAPTURE, FlagType::Drop(false)),
     ("--quiet", FlagType::Drop(false)),
-    ("--report-time", FlagType::Drop(true)),
+    ("--report-time", FlagType::Drop(false)),
     ("--show-output", FlagType::Pass(false)),
     ("--skip", FlagType::Drop(true)),
     ("--test", FlagType::Pass(false)),
@@ -265,6 +265,7 @@ mod test {
     #[test]
     fn test_strip() {
         assert_eq!("", &strip("test").unwrap());
+        assert_eq!("--ignored", &strip("test --no-capture --ignored").unwrap());
         assert_eq!("--ignored", &strip("test --ignored").unwrap());
         assert_eq!("", &strip("test --quiet").unwrap());
         assert_eq!("", &strip("test -q").unwrap());
