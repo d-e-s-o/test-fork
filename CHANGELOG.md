@@ -1,6 +1,7 @@
-Unreleased
-----------
+0.1.8
+-----
 - Fixed dropping of arguments after `--no-capture` and others
+
 
 0.1.7
 -----
