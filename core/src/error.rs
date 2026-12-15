@@ -17,7 +17,7 @@ use std::io;
 use std::result;
 
 
-/// Enum for errors produced by the rusty-fork crate.
+/// Enum for errors produced by the `test-fork` crate.
 #[derive(Debug)]
 pub enum Error {
     /// An unknown flag was encountered when examining the current
@@ -48,12 +48,12 @@ impl Display for Error {
         match *self {
             Self::UnknownFlag(ref flag) => {
                 f.write_fmt(format_args!(
-                    "The flag '{flag}' was passed to the Rust test process, but rusty-fork does not know how to handle it."
+                    "The flag '{flag}' was passed to the Rust test process, but test-fork does not know how to handle it."
                 ))
             },
             Self::DisallowedFlag(ref flag, ref message) => {
                 f.write_fmt(format_args!(
-                    "The flag '{flag}' was passed to the Rust test process, but rusty-fork cannot handle it; reason: {message}"
+                    "The flag '{flag}' was passed to the Rust test process, but test-fork cannot handle it; reason: {message}"
                 ))
             },
             Self::SpawnError(ref err) => {
